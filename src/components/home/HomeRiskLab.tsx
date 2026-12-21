@@ -92,6 +92,8 @@ export default function HomeRiskLab({ report }: { report: AuditReport }) {
                   fontSize: 12,
                   borderRadius: 0,
                 }}
+                labelStyle={{ color: "#F3EDE2" }}
+                itemStyle={{ color: "#A2F2C4" }}
                 formatter={(value) => [`${value} risk pts`, "Category points"]}
                 labelFormatter={() => "Hover highlights matching quotes →"}
               />

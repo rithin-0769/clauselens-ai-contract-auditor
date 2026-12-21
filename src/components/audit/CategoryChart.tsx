@@ -52,6 +52,8 @@ export default function CategoryChart({
                   fontSize: 12,
                   fontFamily: "monospace",
                 }}
+                labelStyle={{ color: "#F3EDE2" }}
+                itemStyle={{ color: "#A2F2C4" }}
                 labelFormatter={(_, payload) => {
                   const item = (payload?.[0] as unknown as { payload?: CategoryBreakdownItem })?.payload;
                   return item ? `${item.label} · ${item.count} flagged` : "";
