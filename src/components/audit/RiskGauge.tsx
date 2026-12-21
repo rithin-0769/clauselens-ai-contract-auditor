@@ -9,9 +9,7 @@ function pointOnArc(f: number, r = 74, cx = 100, cy = 96) {
 function arcPath(fStart: number, fEnd: number) {
   const s = pointOnArc(fStart);
   const e = pointOnArc(fEnd);
-  const span = Math.max(0.001, Math.min(1, fEnd - fStart));
-  const large = span > 0.5 ? 1 : 0;
-  return `M ${s.x.toFixed(2)} ${s.y.toFixed(2)} A 74 74 0 ${large} 1 ${e.x.toFixed(2)} ${e.y.toFixed(2)}`;
+  return `M ${s.x.toFixed(2)} ${s.y.toFixed(2)} A 74 74 0 0 1 ${e.x.toFixed(2)} ${e.y.toFixed(2)}`;
 }
 
 const BAND_COLORS = ["#7ECFA0", "#7EC6D1", "#E8A41C", "#F26B4F"];
@@ -47,7 +45,7 @@ export default function RiskGauge({
 
           <g
             style={{
-              transform: `rotate(${-90 + (Math.min(100, Math.max(0, score)) / 100) * 180}deg)`,
+              transform: `rotate(${-180 + (Math.min(100, Math.max(0, score)) / 100) * 180}deg)`,
               transformOrigin: "100px 96px",
               transition: "transform 700ms cubic-bezier(0.2, 0.8, 0.2, 1)",
             }}

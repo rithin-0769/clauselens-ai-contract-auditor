@@ -38,8 +38,7 @@ function arcPath(f: number) {
   const clamped = Math.max(0.001, Math.min(1, f));
   const start = pointOnArc(0);
   const end = pointOnArc(clamped);
-  const large = clamped > 0.5 ? 1 : 0;
-  return `M ${start.x.toFixed(2)} ${start.y.toFixed(2)} A ${88} ${88} 0 ${large} 1 ${end.x.toFixed(2)} ${end.y.toFixed(2)}`;
+  return `M ${start.x.toFixed(2)} ${start.y.toFixed(2)} A ${88} ${88} 0 0 1 ${end.x.toFixed(2)} ${end.y.toFixed(2)}`;
 }
 
 export default function HeroRiskMachine() {
@@ -84,7 +83,7 @@ export default function HeroRiskMachine() {
   }, [seq]);
 
   const frac = score / 100;
-  const needleDeg = -90 + frac * 180;
+  const needleDeg = -180 + frac * 180;
 
   return (
     <div className="relative border border-[#354D50] bg-[#162426] shadow-[10px_10px_0_#0B1314]">
