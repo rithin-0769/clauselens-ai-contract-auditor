@@ -1,0 +1,355 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-paper: #f3ede2;
+  --color-paper-bright: #fbf8f1;
+  --color-paper-deep: #e9e1d0;
+  --color-desk: #ddd3c0;
+  --color-ink: #121d1f;
+  --color-ink-2: #1b2c2e;
+  --color-ink-muted: #556360;
+  --color-coral: #f26b4f;
+  --color-coral-deep: #c9472c;
+  --color-coral-wash: #fce2da;
+  --color-amber-cl: #e8a41c;
+  --color-amber-wash: #fbe9bc;
+  --color-cyan-cl: #7ec6d1;
+  --color-cyan-wash: #dff3f6;
+  --color-mint: #7ecfa0;
+  --color-mint-bright: #a2f2c4;
+  --color-mint-wash: #def5e7;
+
+  --font-sans: var(--font-grotesk), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-plex), ui-monospace, SFMono-Regular, monospace;
+  --font-serif: var(--font-instrument), Georgia, "Times New Roman", serif;
+}
+
+:root {
+  --paper: #f3ede2;
+  --paper-bright: #fbf8f1;
+  --ink: #121d1f;
+  --coral: #f26b4f;
+  --amber: #e8a41c;
+  --cyan: #7ec6d1;
+  --mint: #7ecfa0;
+  --hairline: rgba(18, 29, 31, 0.16);
+  --hairline-strong: rgba(18, 29, 31, 0.42);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--paper);
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+/* Subtle printed-paper texture */
+.paper-texture {
+  background-image:
+    radial-gradient(rgba(18, 29, 31, 0.055) 0.7px, transparent 0.8px);
+  background-size: 5px 5px;
+}
+
+.ink-grid-bg {
+  background-image:
+    linear-gradient(rgba(243, 237, 226, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(243, 237, 226, 0.045) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+.hard-shadow {
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+.hard-shadow-sm {
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.hard-shadow-mint {
+  box-shadow: 6px 6px 0 #7ecfa0;
+}
+
+.btn-lift {
+  transition: transform 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+}
+.btn-lift:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 var(--ink);
+}
+.btn-lift:active {
+  transform: translate(0, 0);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+
+/* Hero rising lines */
+.rise-mask {
+  overflow: hidden;
+  display: block;
+}
+.rise-item {
+  display: block;
+  animation: riseIn 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes riseIn {
+  0% {
+    transform: translateY(118%);
+    opacity: 0.2;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Marquee */
+.marquee-wrap {
+  overflow: hidden;
+  white-space: nowrap;
+}
+.marquee-track {
+  display: inline-flex;
+  align-items: center;
+  animation: marqueeLeft 30s linear infinite;
+  will-change: transform;
+}
+.marquee-track.reverse {
+  animation-name: marqueeRight;
+  animation-duration: 34s;
+}
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+@keyframes marqueeLeft {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes marqueeRight {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+/* Pale dot rail — perforated paper tape */
+.dot-rail {
+  background-color: #e7decb;
+  background-image: radial-gradient(circle, #d1c5ad 2.6px, transparent 3px),
+    radial-gradient(circle, #d1c5ad 2.6px, transparent 3px);
+  background-size: 18px 8px;
+  background-position: 0 5px, 9px calc(100% - 5px);
+  background-repeat: repeat-x;
+}
+
+/* Sparklines redraw */
+.spark-path {
+  stroke-dasharray: 100;
+  animation: sparkRedraw 6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+@keyframes sparkRedraw {
+  0% {
+    stroke-dashoffset: 100;
+    opacity: 0.15;
+  }
+  38% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  86% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  95% {
+    stroke-dashoffset: 0;
+    opacity: 0.15;
+  }
+  100% {
+    stroke-dashoffset: 100;
+    opacity: 0.15;
+  }
+}
+
+/* Demo cinema animations */
+.cinema-doc-drop {
+  animation: docDrop 850ms cubic-bezier(0.2, 0.9, 0.25, 1) both;
+}
+@keyframes docDrop {
+  from {
+    transform: translateY(-90px) rotate(-6deg);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0) rotate(-0.8deg);
+    opacity: 1;
+  }
+}
+
+.cinema-beam {
+  animation: scanSweep 2.1s ease-in-out infinite;
+}
+@keyframes scanSweep {
+  0% {
+    top: 6%;
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    top: 92%;
+    opacity: 0;
+  }
+}
+
+.pii-block {
+  transform-origin: left center;
+  animation: piiRedact 420ms ease-out both;
+}
+@keyframes piiRedact {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.wave-mark {
+  animation: waveHighlight 600ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes waveHighlight {
+  from {
+    background-color: transparent;
+    box-shadow: inset 0 -0px 0 currentColor;
+    opacity: 0.3;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.ticket-pop {
+  animation: ticketPop 500ms cubic-bezier(0.18, 1.25, 0.4, 1) both;
+}
+@keyframes ticketPop {
+  from {
+    transform: translateY(28px) scale(0.94);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+/* Sliced intro snap */
+.slice-band {
+  transition: transform 950ms cubic-bezier(0.16, 1, 0.3, 1), opacity 800ms ease;
+  will-change: transform, opacity;
+}
+
+/* Scrollbar polish */
+.pane-scroll::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+.pane-scroll::-webkit-scrollbar-track {
+  background: #ebe4d5;
+}
+.pane-scroll::-webkit-scrollbar-thumb {
+  background: #b7ab94;
+  border: 2px solid #ebe4d5;
+  border-radius: 8px;
+}
+.pane-scroll::-webkit-scrollbar-thumb:hover {
+  background: #7d7260;
+}
+
+/* Document highlight styles */
+.contract-text {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 14.5px;
+  line-height: 1.78;
+  color: #1c2728;
+}
+mark.doc-hl {
+  cursor: pointer;
+  border-radius: 2px;
+  padding: 1px 2px;
+  margin: 0 -2px;
+  transition: background-color 180ms ease, box-shadow 180ms ease, opacity 180ms ease;
+  color: inherit;
+}
+mark.hl-high {
+  background-color: rgba(242, 107, 79, 0.32);
+  box-shadow: inset 0 -3px 0 #f26b4f;
+}
+mark.hl-medium {
+  background-color: rgba(232, 164, 28, 0.28);
+  box-shadow: inset 0 -3px 0 #e8a41c;
+}
+mark.hl-low {
+  background-color: rgba(126, 198, 209, 0.34);
+  box-shadow: inset 0 -3px 0 #63b3c0;
+}
+mark.hl-cleared {
+  background-color: rgba(126, 207, 160, 0.42);
+  box-shadow: inset 0 -3px 0 #47a66f;
+}
+mark.hl-selected {
+  box-shadow: 0 0 0 2px #121d1f !important;
+}
+mark.hl-dim {
+  opacity: 0.32;
+}
+mark.hl-hover {
+  box-shadow: 0 0 0 2px #121d1f, 0 4px 14px rgba(18, 29, 31, 0.25) !important;
+  opacity: 1 !important;
+}
+mark.hl-cross {
+  box-shadow: 0 0 0 2.5px #121d1f, 0 0 0 6px rgba(162, 242, 196, 0.85) !important;
+  opacity: 1 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .rise-item,
+  .spark-path,
+  .cinema-doc-drop,
+  .cinema-beam,
+  .pii-block,
+  .wave-mark,
+  .ticket-pop {
+    animation: none !important;
+  }
+  .marquee-track {
+    animation-duration: 120s;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: white !important;
+  }
+  .print-clean {
+    box-shadow: none !important;
+    border-color: #999 !important;
+  }
+}
